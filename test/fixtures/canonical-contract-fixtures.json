@@ -1,0 +1,552 @@
+{
+  "entities": {
+    "red": {
+      "schema": "hapa.entity-ref.v2",
+      "sourceSystem": "hapa-avatar-builder",
+      "entityType": "avatar",
+      "entityId": "red-reaper",
+      "revision": "avatar-rev-42",
+      "availability": "available",
+      "label": "Red",
+      "capabilityIds": ["context.provide", "process.manage"],
+      "resolver": {
+        "kind": "api",
+        "uri": "http://127.0.0.1:8787/api/avatars/red-reaper"
+      },
+      "presentation": {
+        "title": "Red",
+        "subtitle": "Core Protocol Team · Lead",
+        "accent": "#ff536f"
+      }
+    },
+    "hellWeek": {
+      "schema": "hapa.entity-ref.v2",
+      "sourceSystem": "hapa-dev-proto",
+      "entityType": "process",
+      "entityId": "hell-week",
+      "revision": "process-v1",
+      "availability": "available",
+      "label": "Hell Week"
+    },
+    "tarotCard": {
+      "schema": "hapa.entity-ref.v2",
+      "sourceSystem": "hapa-avatar-builder",
+      "entityType": "card",
+      "entityId": "tarot-red-001",
+      "revision": "7",
+      "availability": "available",
+      "label": "Red Truth Probe"
+    },
+    "deck": {
+      "schema": "hapa.entity-ref.v2",
+      "sourceSystem": "hapa-avatar-builder",
+      "entityType": "deck",
+      "entityId": "red-protocol-deck",
+      "revision": "3",
+      "availability": "available",
+      "label": "Red Protocol Deck"
+    }
+  },
+  "collection": {
+    "schema": "hapa.entity-collection.v2",
+    "id": "operator:calder:personal-hand",
+    "sourceSystem": "hapa-overcard",
+    "owner": {
+      "kind": "operator",
+      "id": "calder"
+    },
+    "kind": "hand",
+    "name": "My Hand",
+    "members": [
+      {
+        "schema": "hapa.entity-ref.v2",
+        "sourceSystem": "hapa-avatar-builder",
+        "entityType": "avatar",
+        "entityId": "red-reaper",
+        "revision": "avatar-rev-42",
+        "availability": "available",
+        "label": "Red"
+      },
+      {
+        "schema": "hapa.entity-ref.v2",
+        "sourceSystem": "hapa-avatar-builder",
+        "entityType": "deck",
+        "entityId": "red-protocol-deck",
+        "revision": "3",
+        "availability": "available",
+        "label": "Red Protocol Deck"
+      }
+    ],
+    "capacity": 9,
+    "visibility": "private",
+    "revision": 4,
+    "updatedAt": "2026-07-11T04:00:00.000Z",
+    "activeForSurfaces": ["hapa-dev-proto", "hapa-avatar-builder"]
+  },
+  "placement": {
+    "schema": "hapa.placement.v2",
+    "id": "placement-red-hell-week",
+    "entity": {
+      "schema": "hapa.entity-ref.v2",
+      "sourceSystem": "hapa-avatar-builder",
+      "entityType": "avatar",
+      "entityId": "red-reaper",
+      "revision": "avatar-rev-42",
+      "availability": "available",
+      "label": "Red"
+    },
+    "operation": "stage",
+    "origin": {
+      "surfaceId": "global-hand",
+      "zoneId": "operator:calder:personal-hand",
+      "order": 0
+    },
+    "destination": {
+      "surfaceId": "hapa-avatar-builder",
+      "zoneId": "menu",
+      "slotId": "hell-week:manager"
+    },
+    "status": "staged",
+    "revision": 1,
+    "expectedRevision": 0,
+    "updatedAt": "2026-07-11T04:00:00.000Z",
+    "updatedBy": "calder",
+    "provenance": {
+      "source": "avatar-builder-menu-drop",
+      "actor": "calder",
+      "createdAt": "2026-07-11T04:00:00.000Z",
+      "sourceRevision": "avatar-rev-42",
+      "traceId": "trace-red-hell-week"
+    }
+  },
+  "attachment": {
+    "schema": "hapa.attachment.v1",
+    "id": "attachment-red-hell-week",
+    "entity": {
+      "schema": "hapa.entity-ref.v2",
+      "sourceSystem": "hapa-avatar-builder",
+      "entityType": "avatar",
+      "entityId": "red-reaper",
+      "revision": "avatar-rev-42",
+      "availability": "available",
+      "label": "Red"
+    },
+    "host": {
+      "nodeId": "hapa-dev-proto",
+      "hostId": "hell-week",
+      "processId": "hell-week",
+      "socketId": "manager"
+    },
+    "mode": "responsibility",
+    "role": "manager",
+    "status": "staged",
+    "placementId": "placement-red-hell-week",
+    "bindingId": "binding-red-hell-week",
+    "revision": 1,
+    "createdAt": "2026-07-11T04:00:00.000Z",
+    "createdBy": "calder",
+    "updatedAt": "2026-07-11T04:00:00.000Z",
+    "provenance": {
+      "source": "avatar-builder-menu-drop",
+      "actor": "calder",
+      "createdAt": "2026-07-11T04:00:00.000Z",
+      "traceId": "trace-red-hell-week"
+    }
+  },
+  "processDefinition": {
+    "schema": "hapa.process-definition.v1",
+    "id": "hapa-dev-proto:hell-week",
+    "version": "1.0.0",
+    "process": {
+      "schema": "hapa.entity-ref.v2",
+      "sourceSystem": "hapa-dev-proto",
+      "entityType": "process",
+      "entityId": "hell-week",
+      "revision": "process-v1",
+      "availability": "available",
+      "label": "Hell Week"
+    },
+    "sockets": [
+      {
+        "id": "manager",
+        "label": "Manager",
+        "role": "manager",
+        "accepts": ["avatar"],
+        "capacity": 1,
+        "effect": "authority",
+        "requiredCapabilities": ["process.manage"],
+        "requiredPermissions": ["hell-week.run"],
+        "activation": "human-gate",
+        "interruptionPolicy": "finish-run"
+      },
+      {
+        "id": "context",
+        "label": "Context",
+        "role": "context",
+        "accepts": ["card", "deck", "set"],
+        "capacity": 9,
+        "effect": "context",
+        "requiredCapabilities": ["context.read"],
+        "requiredPermissions": [],
+        "activation": "confirm",
+        "interruptionPolicy": "finish-run"
+      }
+    ],
+    "defaultContextLabel": "Hell Week defaults: Leo, Thor, and configured providers",
+    "ownerNodeId": "hapa-dev-proto"
+  },
+  "binding": {
+    "schema": "hapa.responsibility-binding.v2",
+    "id": "binding-red-hell-week",
+    "formation": {
+      "id": "formation-red-hell-week",
+      "revision": 1
+    },
+    "principal": {
+      "schema": "hapa.entity-ref.v2",
+      "sourceSystem": "hapa-avatar-builder",
+      "entityType": "avatar",
+      "entityId": "red-reaper",
+      "revision": "avatar-rev-42",
+      "availability": "available",
+      "label": "Red"
+    },
+    "target": {
+      "nodeId": "hapa-dev-proto",
+      "hostId": "hell-week",
+      "processId": "hell-week",
+      "socketId": "manager"
+    },
+    "mode": "advisor",
+    "role": "manager",
+    "status": "staged",
+    "contextRefs": [
+      {
+        "schema": "hapa.entity-ref.v2",
+        "sourceSystem": "hapa-avatar-builder",
+        "entityType": "card",
+        "entityId": "tarot-red-001",
+        "revision": "7",
+        "availability": "available",
+        "label": "Red Truth Probe"
+      }
+    ],
+    "collectionRefs": [
+      {
+        "id": "red-protocol-deck",
+        "revision": 3
+      }
+    ],
+    "capabilityIds": ["process.manage", "context.read"],
+    "permissions": ["hell-week.preview"],
+    "toolRefs": [],
+    "secretRefs": [],
+    "memoryPolicy": {
+      "sources": ["avatar-mind", "second-brain"],
+      "visibility": ["public", "shared"],
+      "classifications": ["persona", "process-context"],
+      "allowWriteback": false,
+      "writebackRequiresApproval": true
+    },
+    "executionPolicy": {
+      "mode": "shadow",
+      "budgetUsd": 5,
+      "tokenBudget": 20000,
+      "timeoutMs": 900000,
+      "concurrency": 1,
+      "humanGates": ["activate-manager"],
+      "fallback": "process-default"
+    },
+    "createdAt": "2026-07-11T04:00:00.000Z",
+    "createdBy": "calder",
+    "provenance": {
+      "source": "avatar-builder-menu-drop",
+      "actor": "calder",
+      "createdAt": "2026-07-11T04:00:00.000Z",
+      "sourceRevision": "avatar-rev-42",
+      "traceId": "trace-red-hell-week"
+    }
+  },
+  "formation": {
+    "schema": "hapa.formation.v2",
+    "id": "formation-red-hell-week",
+    "name": "Red Manages Hell Week",
+    "revision": 1,
+    "author": {
+      "schema": "hapa.entity-ref.v2",
+      "sourceSystem": "hapa-overcard",
+      "entityType": "avatar",
+      "entityId": "local-operator",
+      "availability": "available",
+      "label": "Local Operator"
+    },
+    "createdAt": "2026-07-11T04:00:00.000Z",
+    "updatedAt": "2026-07-11T04:00:00.000Z",
+    "status": "draft",
+    "members": [
+      {
+        "entity": {
+          "schema": "hapa.entity-ref.v2",
+          "sourceSystem": "hapa-avatar-builder",
+          "entityType": "avatar",
+          "entityId": "red-reaper",
+          "revision": "avatar-rev-42",
+          "availability": "available",
+          "label": "Red"
+        },
+        "role": "manager",
+        "groupId": "hell-week-crew",
+        "zone": "menu-slot",
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "rotation": [0, 0, 0],
+          "scale": 1
+        }
+      },
+      {
+        "entity": {
+          "schema": "hapa.entity-ref.v2",
+          "sourceSystem": "hapa-avatar-builder",
+          "entityType": "deck",
+          "entityId": "red-protocol-deck",
+          "revision": "3",
+          "availability": "available",
+          "label": "Red Protocol Deck"
+        },
+        "role": "context",
+        "groupId": "hell-week-crew",
+        "zone": "context",
+        "pose": {
+          "x": 180,
+          "y": 0,
+          "z": 0,
+          "scale": 1
+        }
+      }
+    ],
+    "groups": [
+      {
+        "id": "hell-week-crew",
+        "label": "Hell Week Crew"
+      }
+    ],
+    "bindings": [
+      {
+        "schema": "hapa.responsibility-binding.v2",
+        "id": "binding-red-hell-week",
+        "formation": {
+          "id": "formation-red-hell-week",
+          "revision": 1
+        },
+        "principal": {
+          "schema": "hapa.entity-ref.v2",
+          "sourceSystem": "hapa-avatar-builder",
+          "entityType": "avatar",
+          "entityId": "red-reaper",
+          "revision": "avatar-rev-42",
+          "availability": "available",
+          "label": "Red"
+        },
+        "target": {
+          "nodeId": "hapa-dev-proto",
+          "hostId": "hell-week",
+          "processId": "hell-week",
+          "socketId": "manager"
+        },
+        "mode": "advisor",
+        "role": "manager",
+        "status": "staged",
+        "contextRefs": [],
+        "collectionRefs": [
+          {
+            "id": "red-protocol-deck",
+            "revision": 3
+          }
+        ],
+        "capabilityIds": ["process.manage"],
+        "permissions": ["hell-week.preview"],
+        "toolRefs": [],
+        "secretRefs": [],
+        "memoryPolicy": {
+          "sources": ["avatar-mind"],
+          "visibility": ["public", "shared"],
+          "classifications": ["persona"],
+          "allowWriteback": false,
+          "writebackRequiresApproval": true
+        },
+        "executionPolicy": {
+          "mode": "shadow",
+          "humanGates": ["activate-manager"],
+          "fallback": "process-default"
+        },
+        "createdAt": "2026-07-11T04:00:00.000Z",
+        "createdBy": "calder",
+        "provenance": {
+          "source": "formation-red-hell-week",
+          "actor": "calder",
+          "createdAt": "2026-07-11T04:00:00.000Z",
+          "sourceRevision": "1",
+          "traceId": "trace-red-hell-week"
+        }
+      }
+    ],
+    "projections": {
+      "hapa-dev-proto": {
+        "renderer": "hapa-ag-overcard",
+        "preferences": {
+          "layout": "fan"
+        }
+      },
+      "hapa-avatar-builder": {
+        "renderer": "avatar-builder-overcard"
+      }
+    }
+  },
+  "runtimeContext": {
+    "schema": "hapa.runtime-context.v1",
+    "snapshotId": "runtime-red-hell-week-001",
+    "process": {
+      "schema": "hapa.entity-ref.v2",
+      "sourceSystem": "hapa-dev-proto",
+      "entityType": "process",
+      "entityId": "hell-week",
+      "revision": "process-v1",
+      "availability": "available",
+      "label": "Hell Week"
+    },
+    "processVersion": "1.0.0",
+    "formation": {
+      "id": "formation-red-hell-week",
+      "revision": 1
+    },
+    "binding": {
+      "id": "binding-red-hell-week",
+      "revision": "1"
+    },
+    "principal": {
+      "schema": "hapa.entity-ref.v2",
+      "sourceSystem": "hapa-avatar-builder",
+      "entityType": "avatar",
+      "entityId": "red-reaper",
+      "revision": "avatar-rev-42",
+      "availability": "available",
+      "label": "Red"
+    },
+    "role": "manager",
+    "mode": "shadow",
+    "contextRefs": [
+      {
+        "schema": "hapa.entity-ref.v2",
+        "sourceSystem": "hapa-avatar-builder",
+        "entityType": "card",
+        "entityId": "tarot-red-001",
+        "revision": "7",
+        "availability": "available",
+        "label": "Red Truth Probe"
+      }
+    ],
+    "collectionRefs": [
+      {
+        "id": "red-protocol-deck",
+        "revision": 3,
+        "memberKeys": ["hapa-avatar-builder:card:tarot-red-001@7"]
+      }
+    ],
+    "memory": {
+      "mode": "personal",
+      "scopes": ["public", "shared"],
+      "resultRefs": ["second-brain:context:red-hell-week-001"]
+    },
+    "provider": "process-default",
+    "model": "process-default",
+    "toolRefs": [],
+    "settings": {
+      "temperature": 0.4,
+      "reviewMode": "truth-lane"
+    },
+    "secretRefs": ["hapa-keys:provider/default"],
+    "permissions": ["hell-week.preview"],
+    "sourceRevisions": {
+      "avatar": "avatar-rev-42",
+      "formation": "1",
+      "binding": "1",
+      "deck:red-protocol-deck": "3"
+    },
+    "budget": {
+      "tokens": 20000,
+      "costUsd": 5,
+      "toolCalls": 10
+    },
+    "fallback": {
+      "mode": "process-default",
+      "reason": "Use Hell Week defaults when the staged Red advisor is unavailable or revoked."
+    },
+    "resolvedAt": "2026-07-11T04:00:00.000Z",
+    "traceId": "trace-red-hell-week"
+  },
+  "executionEvent": {
+    "schema": "hapa.execution-event.v1",
+    "id": "event-red-hell-week-001",
+    "runId": "run-red-hell-week-001",
+    "bindingId": "binding-red-hell-week",
+    "contextSnapshotId": "runtime-red-hell-week-001",
+    "kind": "completed",
+    "at": "2026-07-11T04:01:00.000Z",
+    "stage": "conviction",
+    "latencyMs": 1250,
+    "costUsd": 0.12,
+    "model": "process-default",
+    "sourceRevisions": {
+      "formation": "1",
+      "binding": "1"
+    },
+    "inputRefs": ["artifact:hell-week-brief"],
+    "outputRefs": ["card:red-output"],
+    "traceId": "trace-red-hell-week"
+  },
+  "capabilityEnvelope": {
+    "schema": "hapa.overcard-capabilities.v1",
+    "protocol": "hapa.overcard.v1",
+    "packageVersion": "0.1.1",
+    "nodeId": "hapa-avatar-builder",
+    "installed": true,
+    "running": true,
+    "trusted": true,
+    "compatible": true,
+    "authorized": false,
+    "schemas": ["hapa.entity-ref.v2", "hapa.formation.v2", "hapa.responsibility-binding.v2"],
+    "renderers": ["avatar-builder-overcard", "avatar-builder-tarot-3d"],
+    "hostTargets": [
+      {
+        "nodeId": "hapa-avatar-builder",
+        "hostId": "hell-week",
+        "processId": "hell-week",
+        "socketId": "manager"
+      }
+    ],
+    "processes": ["hapa-dev-proto:hell-week"],
+    "reasons": ["Responsibility activation requires explicit Human approval."]
+  },
+  "event": {
+    "schema": "hapa.overcard-event.v1",
+    "id": "event-attachment-red-hell-week",
+    "type": "attachment.staged",
+    "revision": 12,
+    "actor": "calder",
+    "at": "2026-07-11T04:00:00.000Z",
+    "idempotencyKey": "stage-red-hell-week-001",
+    "expectedRevision": 11,
+    "payload": {
+      "attachmentId": "attachment-red-hell-week",
+      "placementId": "placement-red-hell-week"
+    },
+    "provenance": {
+      "source": "avatar-builder-menu-drop",
+      "actor": "calder",
+      "createdAt": "2026-07-11T04:00:00.000Z",
+      "traceId": "trace-red-hell-week"
+    }
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hapa.local/hapa.placement.v2.json",
+  "title": "hapa.placement.v2",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "hapa.placement.v2",
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entity": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "hapa.entity-ref.v2",
+          "type": "string"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entityType": {
+          "enum": [
+            "card",
+            "avatar",
+            "deck",
+            "set",
+            "process",
+            "node",
+            "live-source",
+            "formation",
+            "scene",
+            "song",
+            "task",
+            "tool",
+            "media",
+            "workspace"
+          ]
+        },
+        "entityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "unavailable",
+            "degraded",
+            "unknown"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capabilityIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "resolver": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "api",
+                "ipc",
+                "p2p",
+                "local"
+              ]
+            },
+            "uri": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "uri"
+          ],
+          "additionalProperties": true
+        },
+        "presentation": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subtitle": {
+              "type": "string"
+            },
+            "thumbnail": {
+              "type": "string"
+            },
+            "accent": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "schema",
+        "sourceSystem",
+        "entityType",
+        "entityId",
+        "availability"
+      ],
+      "additionalProperties": true
+    },
+    "rendererId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "enum": [
+        "move",
+        "copy",
+        "stage",
+        "assign",
+        "subscribe"
+      ]
+    },
+    "origin": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "surfaceId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "zoneId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slotId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "nodeId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pose": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "z": {
+                  "type": "number"
+                },
+                "rotation": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": true
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "surfaceId"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "const": null,
+          "type": "null"
+        }
+      ]
+    },
+    "destination": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "surfaceId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "zoneId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slotId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "nodeId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pose": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "z": {
+                  "type": "number"
+                },
+                "rotation": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": true
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "surfaceId"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "const": null,
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "staged",
+        "active",
+        "paused",
+        "degraded",
+        "conflict",
+        "revoked",
+        "expired",
+        "removed"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "inverseOf": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updatedAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "updatedBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time"
+        },
+        "sourceRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "actor",
+        "createdAt"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "entity",
+    "operation",
+    "origin",
+    "destination",
+    "status",
+    "revision",
+    "updatedAt",
+    "updatedBy",
+    "provenance"
+  ],
+  "additionalProperties": true
+}

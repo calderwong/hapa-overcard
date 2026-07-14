@@ -1,0 +1,133 @@
+{
+  "name": "@hapa/overcard",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/core/index.cjs",
+  "module": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "core": [
+        "dist/core/index.d.ts"
+      ],
+      "react": [
+        "dist/react/index.d.ts"
+      ],
+      "electron": [
+        "dist/electron/index.d.ts"
+      ],
+      "host": [
+        "dist/host/index.d.ts"
+      ],
+      "host/client": [
+        "dist/host/client.d.ts"
+      ],
+      "testing": [
+        "dist/testing/index.d.ts"
+      ],
+      "*": [
+        "dist/core/index.d.ts"
+      ]
+    }
+  },
+  "description": "Canonical Hapa Overcard, Hand, Placement, Formation, and Responsibility capability.",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "hapa-overcard": "./bin/hapa-overcard.mjs"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "schemas": "tsx scripts/export-json-schemas.mjs",
+    "build": "npm run clean && npm run schemas && tsup && node scripts/copy-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test test/*.test.mjs",
+    "test": "npm run build && npm run typecheck && npm run test:unit",
+    "pack:check": "npm pack --dry-run --json",
+    "canary": "node scripts/canary.mjs",
+    "performance:gate": "node scripts/performance-gate.mjs",
+    "release:gates": "node scripts/release-gates.mjs",
+    "release:local": "node scripts/release.mjs",
+    "scaffold:check": "node --test test/installer.test.mjs",
+    "check": "npm test && npm run pack:check"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js",
+      "require": "./dist/core/index.cjs"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js",
+      "require": "./dist/core/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "require": "./dist/react/index.cjs"
+    },
+    "./electron": {
+      "types": "./dist/electron/index.d.ts",
+      "import": "./dist/electron/index.js",
+      "require": "./dist/electron/index.cjs"
+    },
+    "./host": {
+      "types": "./dist/host/index.d.ts",
+      "import": "./dist/host/index.js",
+      "require": "./dist/host/index.cjs"
+    },
+    "./host/client": {
+      "types": "./dist/host/client.d.ts",
+      "import": "./dist/host/client.js",
+      "require": "./dist/host/client.cjs"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js",
+      "require": "./dist/testing/index.cjs"
+    },
+    "./styles.css": "./dist/styles/overcard.css",
+    "./schemas/*": "./dist/schemas/*"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "hapa-node.json",
+    "docs"
+  ],
+  "sideEffects": [
+    "./dist/styles/*.css"
+  ],
+  "overcard": {
+    "canonicalSource": ".",
+    "compatibilityAlias": "@hapa/placement-sdk",
+    "coordinationBoard": "hapa-app-hapa-avatar-builder"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/react-test-renderer": "^19.1.0",
+    "esbuild": "^0.28.1",
+    "react": ">=18 <20",
+    "react-dom": "^19.2.7",
+    "react-test-renderer": "^19.2.7",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "electron": ">=28",
+    "react": ">=18 <20",
+    "react-dom": ">=18 <20"
+  },
+  "peerDependenciesMeta": {
+    "electron": {
+      "optional": true
+    }
+  }
+}

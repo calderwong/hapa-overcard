@@ -1,0 +1,1046 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hapa.local/hapa.formation.v2.json",
+  "title": "hapa.formation.v2",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "hapa.formation.v2",
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "parent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": true
+    },
+    "author": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "hapa.entity-ref.v2",
+          "type": "string"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entityType": {
+          "enum": [
+            "card",
+            "avatar",
+            "deck",
+            "set",
+            "process",
+            "node",
+            "live-source",
+            "formation",
+            "scene",
+            "song",
+            "task",
+            "tool",
+            "media",
+            "workspace"
+          ]
+        },
+        "entityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "unavailable",
+            "degraded",
+            "unknown"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capabilityIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "resolver": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "api",
+                "ipc",
+                "p2p",
+                "local"
+              ]
+            },
+            "uri": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "uri"
+          ],
+          "additionalProperties": true
+        },
+        "presentation": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subtitle": {
+              "type": "string"
+            },
+            "thumbnail": {
+              "type": "string"
+            },
+            "accent": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "schema",
+        "sourceSystem",
+        "entityType",
+        "entityId",
+        "availability"
+      ],
+      "additionalProperties": true
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ]
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "type": "object",
+            "properties": {
+              "schema": {
+                "const": "hapa.entity-ref.v2",
+                "type": "string"
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "entityType": {
+                "enum": [
+                  "card",
+                  "avatar",
+                  "deck",
+                  "set",
+                  "process",
+                  "node",
+                  "live-source",
+                  "formation",
+                  "scene",
+                  "song",
+                  "task",
+                  "tool",
+                  "media",
+                  "workspace"
+                ]
+              },
+              "entityId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 1
+              },
+              "availability": {
+                "enum": [
+                  "available",
+                  "unavailable",
+                  "degraded",
+                  "unknown"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "capabilityIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "resolver": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "api",
+                      "ipc",
+                      "p2p",
+                      "local"
+                    ]
+                  },
+                  "uri": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "uri"
+                ],
+                "additionalProperties": true
+              },
+              "presentation": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "thumbnail": {
+                    "type": "string"
+                  },
+                  "accent": {
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "schema",
+              "sourceSystem",
+              "entityType",
+              "entityId",
+              "availability"
+            ],
+            "additionalProperties": true
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "groupId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pose": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              },
+              "rotation": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "entity",
+          "pose"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "hapa.responsibility-binding.v2",
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "formation": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "id",
+              "revision"
+            ],
+            "additionalProperties": true
+          },
+          "principal": {
+            "type": "object",
+            "properties": {
+              "schema": {
+                "const": "hapa.entity-ref.v2",
+                "type": "string"
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "entityType": {
+                "enum": [
+                  "card",
+                  "avatar",
+                  "deck",
+                  "set",
+                  "process",
+                  "node",
+                  "live-source",
+                  "formation",
+                  "scene",
+                  "song",
+                  "task",
+                  "tool",
+                  "media",
+                  "workspace"
+                ]
+              },
+              "entityId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 1
+              },
+              "availability": {
+                "enum": [
+                  "available",
+                  "unavailable",
+                  "degraded",
+                  "unknown"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "capabilityIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "resolver": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "api",
+                      "ipc",
+                      "p2p",
+                      "local"
+                    ]
+                  },
+                  "uri": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "uri"
+                ],
+                "additionalProperties": true
+              },
+              "presentation": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "thumbnail": {
+                    "type": "string"
+                  },
+                  "accent": {
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "schema",
+              "sourceSystem",
+              "entityType",
+              "entityId",
+              "availability"
+            ],
+            "additionalProperties": true
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "nodeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "hostId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "processId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "socketId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "nodeId",
+              "hostId"
+            ],
+            "additionalProperties": true
+          },
+          "mode": {
+            "enum": [
+              "context",
+              "advisor",
+              "operator",
+              "reviewer"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "staged",
+              "active",
+              "paused",
+              "degraded",
+              "conflict",
+              "revoked",
+              "expired",
+              "removed"
+            ]
+          },
+          "contextRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "schema": {
+                  "const": "hapa.entity-ref.v2",
+                  "type": "string"
+                },
+                "sourceSystem": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entityType": {
+                  "enum": [
+                    "card",
+                    "avatar",
+                    "deck",
+                    "set",
+                    "process",
+                    "node",
+                    "live-source",
+                    "formation",
+                    "scene",
+                    "song",
+                    "task",
+                    "tool",
+                    "media",
+                    "workspace"
+                  ]
+                },
+                "entityId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "availability": {
+                  "enum": [
+                    "available",
+                    "unavailable",
+                    "degraded",
+                    "unknown"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "capabilityIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "resolver": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "api",
+                        "ipc",
+                        "p2p",
+                        "local"
+                      ]
+                    },
+                    "uri": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "uri"
+                  ],
+                  "additionalProperties": true
+                },
+                "presentation": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "thumbnail": {
+                      "type": "string"
+                    },
+                    "accent": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "schema",
+                "sourceSystem",
+                "entityType",
+                "entityId",
+                "availability"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "collectionRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "id",
+                "revision"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "capabilityIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "toolRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "schema": {
+                  "const": "hapa.entity-ref.v2",
+                  "type": "string"
+                },
+                "sourceSystem": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entityType": {
+                  "enum": [
+                    "card",
+                    "avatar",
+                    "deck",
+                    "set",
+                    "process",
+                    "node",
+                    "live-source",
+                    "formation",
+                    "scene",
+                    "song",
+                    "task",
+                    "tool",
+                    "media",
+                    "workspace"
+                  ]
+                },
+                "entityId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "availability": {
+                  "enum": [
+                    "available",
+                    "unavailable",
+                    "degraded",
+                    "unknown"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "capabilityIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "resolver": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "api",
+                        "ipc",
+                        "p2p",
+                        "local"
+                      ]
+                    },
+                    "uri": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "uri"
+                  ],
+                  "additionalProperties": true
+                },
+                "presentation": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "thumbnail": {
+                      "type": "string"
+                    },
+                    "accent": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "schema",
+                "sourceSystem",
+                "entityType",
+                "entityId",
+                "availability"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "secretRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "memoryPolicy": {
+            "type": "object",
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "avatar-mind",
+                    "second-brain",
+                    "run",
+                    "none"
+                  ]
+                }
+              },
+              "visibility": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "private",
+                    "shared",
+                    "public"
+                  ]
+                }
+              },
+              "classifications": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "allowWriteback": {
+                "type": "boolean"
+              },
+              "writebackRequiresApproval": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "sources",
+              "visibility",
+              "classifications",
+              "allowWriteback",
+              "writebackRequiresApproval"
+            ],
+            "additionalProperties": true
+          },
+          "executionPolicy": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "enum": [
+                  "preview",
+                  "shadow",
+                  "active"
+                ]
+              },
+              "budgetUsd": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tokenBudget": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "timeoutMs": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "concurrency": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "leaseExpiresAt": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time"
+              },
+              "humanGates": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "fallback": {
+                "enum": [
+                  "process-default",
+                  "pause",
+                  "fail"
+                ]
+              }
+            },
+            "required": [
+              "mode",
+              "humanGates",
+              "fallback"
+            ],
+            "additionalProperties": true
+          },
+          "createdAt": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "createdBy": {
+            "type": "string",
+            "minLength": 1
+          },
+          "activatedAt": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "activatedBy": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revokedAt": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "revokedBy": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "createdAt": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time"
+              },
+              "sourceRevision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "signature": {
+                "type": "string",
+                "minLength": 1
+              },
+              "traceId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "source",
+              "actor",
+              "createdAt"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "schema",
+          "id",
+          "principal",
+          "target",
+          "mode",
+          "role",
+          "status",
+          "contextRefs",
+          "collectionRefs",
+          "capabilityIds",
+          "permissions",
+          "toolRefs",
+          "secretRefs",
+          "memoryPolicy",
+          "executionPolicy",
+          "createdAt",
+          "createdBy",
+          "provenance"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "projections": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "renderer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "preferences": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "renderer"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "revision",
+    "author",
+    "createdAt",
+    "updatedAt",
+    "status",
+    "members",
+    "groups",
+    "bindings",
+    "projections"
+  ],
+  "additionalProperties": true
+}

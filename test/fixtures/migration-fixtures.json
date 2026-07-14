@@ -1,0 +1,35 @@
+{
+  "legacyEntity": {
+    "type": "HAND_CARD",
+    "data": {
+      "cardId": "legacy-card-1",
+      "name": "Legacy Card",
+      "ownerNodeId": "hapa-dev-proto",
+      "revision": 5
+    }
+  },
+  "legacyFormation": {
+    "schema": "hapa.formation.v1",
+    "id": "legacy-formation",
+    "name": "Legacy Formation",
+    "revision": 2,
+    "status": "active",
+    "members": [
+      {
+        "entity": {
+          "schema": "hapa.entity-ref.v1",
+          "kind": "card",
+          "id": "legacy-card-1",
+          "ownerNodeId": "hapa-dev-proto",
+          "label": "Legacy Card"
+        },
+        "role": "context",
+        "pose": {
+          "x": 20,
+          "y": 40,
+          "z": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,370 @@
+:where(.hapa-overcard) {
+  --overcard-accent: var(--hapa-accent, #21d7ff);
+  --overcard-surface: var(--hapa-surface, #071221);
+  --overcard-text: var(--hapa-text, #e8f8ff);
+  --hapa-overcard-layer-content: 0;
+  --hapa-overcard-layer-header: 20;
+  --hapa-overcard-layer-route-overlay: 30;
+  --hapa-overcard-layer-floating-utility: 40;
+  --hapa-overcard-layer-hand-disclosure: 45;
+  --hapa-overcard-layer-toast: 50;
+  --hapa-overcard-layer-modal: 60;
+  --hapa-overcard-layer-critical-prompt: 70;
+  color: var(--overcard-text);
+  color-scheme: dark;
+}
+
+.hapa-overcard-hand {
+  display: grid;
+  gap: 6px;
+  width: auto;
+  padding: 5px 7px;
+  border: 1px solid color-mix(in srgb, var(--overcard-accent) 45%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--overcard-surface) 94%, transparent);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42), 0 0 26px color-mix(in srgb, var(--overcard-accent) 12%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.hapa-overcard-hand.is-docked {
+  position: relative;
+  z-index: var(--hapa-overcard-layer-header);
+  width: 100%;
+  max-width: 440px;
+}
+
+.hapa-overcard-hand.is-floating {
+  position: fixed;
+  z-index: var(--hapa-overcard-layer-floating-utility);
+  right: max(16px, env(safe-area-inset-right));
+  bottom: 18vh;
+  width: min(720px, calc(100vw - 32px));
+  padding: 10px;
+  overflow: auto;
+  touch-action: none;
+}
+
+.hapa-overcard-hand-return { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--overcard-text); font-size: 10px; white-space: nowrap; }
+.hapa-overcard-hand-return button { min-height: 30px; border: 1px solid color-mix(in srgb, var(--overcard-accent) 36%, transparent); border-radius: 7px; background: color-mix(in srgb, var(--overcard-surface) 76%, var(--overcard-accent) 8%); color: var(--overcard-text); }
+.hapa-overcard-hand__drag-handle { cursor: grab !important; touch-action: none; }
+.hapa-overcard-hand__drag-handle:active { cursor: grabbing !important; }
+
+.hapa-overcard-connection { position: relative; display: inline-flex; min-width: 0; }
+.hapa-overcard-connection__summary { display: inline-flex; min-height: 30px; align-items: center; gap: 5px; padding: 3px 7px; border: 1px solid currentColor; border-radius: 999px; background: color-mix(in srgb, var(--overcard-surface) 80%, transparent); color: #88e5ad; font-size: 9px; white-space: nowrap; cursor: pointer; }
+.hapa-overcard-connection[data-connection-state="offline"] .hapa-overcard-connection__summary,
+.hapa-overcard-connection[data-connection-state="reconnecting"] .hapa-overcard-connection__summary,
+.hapa-overcard-connection[data-connection-state="wrong-service"] .hapa-overcard-connection__summary,
+.hapa-overcard-connection[data-connection-state="origin-blocked"] .hapa-overcard-connection__summary,
+.hapa-overcard-connection[data-connection-state="unauthorized"] .hapa-overcard-connection__summary,
+.hapa-overcard-connection[data-connection-state="incompatible"] .hapa-overcard-connection__summary { color: #ffd06d; background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, currentColor 12%, transparent) 5px 7px); }
+.hapa-overcard-connection[data-connection-state="conflict"] .hapa-overcard-connection__summary { color: #ff879b; }
+.hapa-overcard-connection__details { position: fixed; z-index: var(--hapa-overcard-layer-hand-disclosure); top: 84px; right: max(12px, env(safe-area-inset-right)); display: grid; gap: 8px; width: min(460px, calc(100vw - 24px)); max-height: calc(100vh - 100px); padding: 10px; overflow: auto; border: 1px solid color-mix(in srgb, var(--overcard-accent) 40%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--overcard-surface) 97%, transparent); box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
+.hapa-overcard-connection__details header, .hapa-overcard-connection__pending li > div { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+.hapa-overcard-connection__details dl { display: grid; gap: 4px; margin: 0; }
+.hapa-overcard-connection__details dl > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px; }
+.hapa-overcard-connection__details dt { color: color-mix(in srgb, var(--overcard-text) 60%, transparent); }
+.hapa-overcard-connection__details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.hapa-overcard-connection__details button { min-height: 34px; border: 1px solid color-mix(in srgb, var(--overcard-accent) 35%, transparent); border-radius: 7px; background: color-mix(in srgb, var(--overcard-surface) 78%, var(--overcard-accent) 8%); color: var(--overcard-text); }
+.hapa-overcard-connection__error { color: #ffd06d; overflow-wrap: anywhere; }
+.hapa-overcard-connection__pending { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.hapa-overcard-connection__pending li { display: grid; gap: 4px; padding: 7px; border: 1px solid color-mix(in srgb, var(--overcard-accent) 22%, transparent); border-radius: 8px; }
+.hapa-overcard-connection__pending small { color: color-mix(in srgb, var(--overcard-text) 62%, transparent); }
+@media (max-width: 720px) { .hapa-overcard-connection__details { top: auto; right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); left: max(8px, env(safe-area-inset-left)); width: auto; max-height: calc(100vh - 72px); } }
+
+.hapa-overcard-hand__dock {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.hapa-overcard-hand__dock-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.hapa-overcard-hand__dock-identity > span:not(.hapa-overcard-hand__stack-icon) {
+  overflow: hidden;
+  max-width: 110px;
+  text-overflow: ellipsis;
+}
+
+.hapa-overcard-hand__dock-identity strong { color: var(--overcard-accent); font-size: 11px; }
+.hapa-overcard-hand__dock-identity em { color: #ffd06d; font-size: 9px; font-style: normal; text-transform: uppercase; }
+.hapa-overcard-hand__stack-icon { color: var(--overcard-accent); font-size: 20px; line-height: 1; }
+
+.hapa-overcard-hand__preview {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 3px;
+}
+
+.hapa-overcard-hand__preview article {
+  display: block;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 34px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--overcard-accent) 26%, transparent);
+  border-radius: 4px;
+}
+
+.hapa-overcard-hand__preview .hapa-overcard-hand__face { min-height: 32px !important; height: 32px; padding: 1px; border: 0; }
+.hapa-overcard-hand__overflow { color: color-mix(in srgb, var(--overcard-text) 70%, transparent); font-size: 10px; white-space: nowrap; }
+.hapa-overcard-hand__connection { padding: 3px 5px; border: 1px solid currentColor; border-radius: 999px; color: #88e5ad; font-size: 9px; line-height: 1; white-space: nowrap; }
+.hapa-overcard-hand__connection[data-state="offline"],
+.hapa-overcard-hand__connection[data-state="reconnecting"] { color: #ffd06d; background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, currentColor 12%, transparent) 5px 7px); }
+.hapa-overcard-hand__connection[data-state="conflict"] { color: #ff879b; }
+
+.hapa-overcard-hand__manager {
+  position: fixed;
+  z-index: var(--hapa-overcard-layer-hand-disclosure);
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  gap: 8px;
+  width: min(720px, calc(100vw - 32px));
+  max-height: min(680px, calc(100vh - 96px));
+  padding: 10px;
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, var(--overcard-accent) 45%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--overcard-surface) 97%, transparent);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 26px color-mix(in srgb, var(--overcard-accent) 12%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.hapa-overcard-hand.is-floating .hapa-overcard-hand__manager {
+  position: static;
+  width: auto;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.hapa-overcard-hand__header,
+.hapa-overcard-hand__footer,
+.hapa-overcard-hand__held,
+.hapa-overcard-hand__switcher,
+.hapa-overcard-hand__layout,
+.hapa-overcard-hand__kinds {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hapa-overcard-hand__header,
+.hapa-overcard-hand__footer {
+  justify-content: space-between;
+}
+
+.hapa-overcard-hand__header > div:first-child {
+  display: grid;
+  gap: 2px;
+}
+
+.hapa-overcard-hand__header span,
+.hapa-overcard-hand__switcher span,
+.hapa-overcard-hand__footer span {
+  color: color-mix(in srgb, var(--overcard-text) 66%, transparent);
+  font-size: 11px;
+}
+
+.hapa-overcard-hand button,
+.hapa-overcard-hand select,
+.hapa-overcard-hand__manager button,
+.hapa-overcard-hand__manager select {
+  min-height: 30px;
+  border: 1px solid color-mix(in srgb, var(--overcard-accent) 30%, transparent);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--overcard-surface) 76%, var(--overcard-accent) 8%);
+  color: var(--overcard-text);
+}
+
+.hapa-overcard-hand button,
+.hapa-overcard-hand__manager button {
+  cursor: pointer;
+}
+
+.hapa-overcard-hand button:disabled,
+.hapa-overcard-hand__manager button:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+
+.hapa-overcard-hand:focus-visible,
+.hapa-overcard-hand button:focus-visible,
+.hapa-overcard-hand select:focus-visible,
+.hapa-overcard-hand__manager button:focus-visible,
+.hapa-overcard-hand__manager select:focus-visible {
+  outline: 3px solid var(--overcard-accent);
+  outline-offset: 2px;
+}
+
+.hapa-overcard-hand__kinds button[aria-selected="true"] {
+  border-color: var(--overcard-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--overcard-accent) 24%, transparent);
+}
+
+.hapa-overcard-hand__switcher select {
+  min-width: 190px;
+  padding: 0 8px;
+}
+
+.hapa-overcard-hand__held {
+  justify-content: flex-end;
+  padding: 7px 9px;
+  border: 1px dashed color-mix(in srgb, var(--overcard-accent) 50%, transparent);
+  border-radius: 9px;
+}
+
+.hapa-overcard-hand__held > span {
+  margin-right: auto;
+  font-size: 12px;
+}
+
+.hapa-overcard-hand__members {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  scroll-snap-type: x proximity;
+}
+
+.hapa-overcard-hand__members article {
+  display: grid;
+  flex: 0 0 106px;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  scroll-snap-align: start;
+}
+
+.hapa-overcard-hand__members article.is-focused {
+  border-color: var(--overcard-accent);
+}
+
+.hapa-overcard-hand__face {
+  min-height: 76px !important;
+  padding: 4px;
+}
+
+.hapa-overcard-hand__entity-face,
+.hapa-overcard__entity-face {
+  width: 100%;
+  height: 100%;
+}
+
+.hapa-overcard-hand__members article > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.hapa-overcard-hand.is-floating.is-compact {
+  width: min(520px, calc(100vw - 32px));
+}
+
+.hapa-overcard-hand.is-compact .hapa-overcard-hand__members article {
+  flex-basis: 76px;
+}
+
+.hapa-overcard-hand__footer span[data-state="full"] {
+  color: #ff7287;
+}
+
+@media (max-width: 720px) {
+  .hapa-overcard-hand.is-floating {
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: max(8px, env(safe-area-inset-left));
+    width: auto;
+  }
+
+  .hapa-overcard-hand__dock-identity > span:not(.hapa-overcard-hand__stack-icon),
+  .hapa-overcard-hand__preview { display: none; }
+
+  .hapa-overcard-hand__manager {
+    top: auto !important;
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: max(8px, env(safe-area-inset-left)) !important;
+    width: auto !important;
+    max-height: calc(100vh - 72px);
+  }
+
+  .hapa-overcard-hand__header,
+  .hapa-overcard-hand__held {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hapa-overcard-hand * {
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .hapa-overcard-hand button,
+  .hapa-overcard-hand select,
+  .hapa-overcard-hand__manager button,
+  .hapa-overcard-hand__manager select,
+  .hapa-overcard-connection__summary,
+  .hapa-overcard-connection__details button { min-height: 44px; }
+}
+
+.hapa-overcard-spatial { position: relative; min-height: 420px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--overcard-accent) 28%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--overcard-surface) 96%, black); }
+.hapa-overcard-spatial__toolbar { position: absolute; z-index: 4; top: 10px; left: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.hapa-overcard-spatial button { min-height: 34px; border: 1px solid color-mix(in srgb, var(--overcard-accent) 38%, transparent); border-radius: 7px; background: color-mix(in srgb, var(--overcard-surface) 80%, var(--overcard-accent) 8%); color: var(--overcard-text); }
+.hapa-overcard-spatial__field { position: absolute; inset: 52px 180px 36px 0; perspective: 1200px; transform-style: preserve-3d; }
+.hapa-overcard-spatial__card { position: absolute; top: 50%; left: 50%; width: 112px; height: 156px; padding: 5px; transform-style: preserve-3d; transition: transform 160ms ease, box-shadow 160ms ease; }
+.hapa-overcard-spatial__card.is-selected { outline: 3px solid var(--overcard-accent); outline-offset: 3px; box-shadow: 0 0 28px color-mix(in srgb, var(--overcard-accent) 38%, transparent); }
+.hapa-overcard-spatial__held { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; z-index: 3; }
+.hapa-overcard-spatial__formations { position: absolute; z-index: 3; top: 52px; right: 10px; bottom: 36px; width: 160px; display: flex; flex-direction: column; gap: 7px; padding: 9px; overflow: auto; border-left: 1px solid color-mix(in srgb, var(--overcard-accent) 22%, transparent); }
+.hapa-overcard-spatial__help { position: absolute; right: 10px; bottom: 7px; margin: 0; color: color-mix(in srgb, var(--overcard-text) 62%, transparent); font-size: 10px; }
+.hapa-overcard__sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { .hapa-overcard-spatial__card { transition: none; } }
+
+.hapa-overcard-slots { display: grid; gap: 10px; padding: 10px; border: 1px solid color-mix(in srgb, var(--overcard-accent) 28%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--overcard-surface) 94%, transparent); }
+.hapa-overcard-slots > header, .hapa-overcard-slot__heading, .hapa-overcard-slot__actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hapa-overcard-slots > header div, .hapa-overcard-slot li > div:nth-child(2) { display: grid; gap: 2px; }
+.hapa-overcard-slots span, .hapa-overcard-slot p { color: color-mix(in srgb, var(--overcard-text) 64%, transparent); font-size: 11px; }
+.hapa-overcard-slots__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; }
+.hapa-overcard-slot { display: grid; gap: 8px; min-width: 0; padding: 9px; border: 1px solid color-mix(in srgb, var(--overcard-accent) 20%, transparent); border-radius: 9px; }
+.hapa-overcard-slot__target { width: 100%; min-height: 48px; border-style: dashed !important; }
+.hapa-overcard-slot__target.is-drag-over { outline: 3px solid var(--overcard-accent); outline-offset: 2px; box-shadow: 0 0 22px color-mix(in srgb, var(--overcard-accent) 34%, transparent); }
+.hapa-overcard-slot button { min-height: 34px; border: 1px solid color-mix(in srgb, var(--overcard-accent) 34%, transparent); border-radius: 7px; background: color-mix(in srgb, var(--overcard-surface) 78%, var(--overcard-accent) 7%); color: var(--overcard-text); }
+.hapa-overcard-slot button:focus-visible { outline: 3px solid var(--overcard-accent); outline-offset: 2px; }
+.hapa-overcard-slot ol { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.hapa-overcard-slot li { display: grid; grid-template-columns: 48px 1fr; gap: 7px; padding: 7px; border: 1px solid color-mix(in srgb, var(--overcard-accent) 16%, transparent); border-radius: 7px; }
+.hapa-overcard-slot li[data-attachment-status="staged"] { border-style: dashed; }
+.hapa-overcard-slot li[data-attachment-status="active"] { border-left: 5px solid var(--overcard-accent); }
+.hapa-overcard-slot li[data-attachment-status="paused"] { border-style: double; }
+.hapa-overcard-slots[data-health="degraded"] .hapa-overcard-slot,
+.hapa-overcard-slots[data-health="offline"] .hapa-overcard-slot { background-image: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, #ffb14a 9%, transparent) 8px 10px); }
+.hapa-overcard-slot__face { width: 48px; height: 62px; }
+.hapa-overcard-slot__actions, .hapa-overcard-slot__inspector { grid-column: 1 / -1; }
+.hapa-overcard-slot__actions { justify-content: flex-start; flex-wrap: wrap; }
+.hapa-overcard-slot__inspector { display: grid; grid-template-columns: minmax(70px, auto) 1fr; gap: 3px 8px; margin: 0; padding: 7px; background: color-mix(in srgb, var(--overcard-surface) 86%, black); font-size: 11px; }
+.hapa-overcard-slot__inspector dd { margin: 0; overflow-wrap: anywhere; }
+.hapa-overcard-slots__footer { display: flex; align-items: center; gap: 8px; }
+.hapa-overcard-slots__footer p { margin: 0; color: color-mix(in srgb, var(--overcard-text) 72%, transparent); font-size: 11px; }
+.hapa-overcard-pickup-actions { display: inline-flex; align-items: center; gap: 5px; }
+.hapa-overcard-pickup-actions > button { min-height: 30px; border: 1px solid color-mix(in srgb, var(--overcard-accent) 34%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--overcard-surface) 78%, var(--overcard-accent) 7%); color: var(--overcard-text); }
+.hapa-overcard-pickup-actions > span { font-size: 10px; color: color-mix(in srgb, var(--overcard-text) 62%, transparent); }
+.hapa-overcard-telemetry { display: inline-flex; min-height: 26px; align-items: center; padding: 3px 8px; border: 1px solid color-mix(in srgb, var(--overcard-accent) 30%, transparent); border-radius: 999px; background: var(--overcard-surface); color: var(--overcard-text); font: 11px/1.2 ui-monospace, monospace; }
+.hapa-overcard-telemetry[data-telemetry-state="absent"] { border-style: dashed; }
+.hapa-overcard-telemetry[data-telemetry-state="stale"], .hapa-overcard-telemetry[data-telemetry-state="degraded"] { border-style: double; }
+.hapa-overcard-telemetry[data-telemetry-state="offline"] { opacity: .62; text-decoration: line-through; }

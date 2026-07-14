@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "hapa.node.v1",
+  "id": "hapa-overcard",
+  "name": "Hapa Overcard",
+  "status": "implementation-in-progress",
+  "role": "Canonical local-first capability for shared Hands, Decks, Placements, Formations, typed host attachments, responsibility bindings, and runtime-context provenance across Hapa nodes.",
+  "localRoot": ".",
+  "package": {
+    "name": "@hapa/overcard",
+    "version": "0.1.1",
+    "privateUntilReleaseGate": true,
+    "compatibilityAlias": "@hapa/placement-sdk"
+  },
+  "capabilities": [
+    "Overcard / Hand / Deck / Placement",
+    "Formation / Responsibility / Runtime Context",
+    "Cross-App Local State / Capability Negotiation",
+    "Reusable React / Electron / Host / Testing Adapters"
+  ],
+  "interfaces": {
+    "package": "@hapa/overcard",
+    "health": {
+      "status": "implemented",
+      "transport": "loopback HTTP host",
+      "route": "/health",
+      "activation": "consumer-owned FileOvercardRepository plus startOvercardServer"
+    },
+    "capabilities": {
+      "status": "implemented",
+      "transport": "loopback HTTP host",
+      "route": "/capabilities",
+      "truthBoundary": "availability never implies trust or authorization"
+    },
+    "cli": {
+      "status": "implemented",
+      "command": "hapa-overcard",
+      "operations": [
+        "scaffold",
+        "verify-release"
+      ],
+      "scope": "package adoption and release verification; consumer apps own live host lifecycle"
+    },
+    "ui": {
+      "status": "implemented",
+      "surfaces": [
+        "React shared Hand and slot components",
+        "Electron IPC capability channels",
+        "consumer-owned renderer adapters"
+      ]
+    }
+  },
+  "endpoints": {
+    "health": "/health",
+    "capabilities": "/capabilities",
+    "snapshot": "/snapshot",
+    "commands": "/commands",
+    "events": "/events?afterRevision=N"
+  },
+  "parity": {
+    "api": true,
+    "cli": true,
+    "ui": true,
+    "scope": "The shared Overcard package exposes one capability contract; consumer nodes own their own host process, launch flow, and runtime authorization."
+  },
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "api": "docs/API.md",
+    "cli": "docs/CLI.md",
+    "ui": "docs/UI.md",
+    "featureParity": "docs/FEATURE_PARITY.md"
+  },
+  "sourceTruth": {
+    "sharedBehavior": ".",
+    "referenceConsumer": "../hapa-dev-proto",
+    "firstIndependentConsumer": "../hapa-avatar-builder"
+  },
+  "board": {
+    "projectId": "hapa-app-hapa-avatar-builder",
+    "url": "http://127.0.0.1:5181/?project=hapa-app-hapa-avatar-builder",
+    "recordOwner": "hapa-overwatch-kanban"
+  },
+  "safety": {
+    "visualPlacementGrantsAuthority": false,
+    "storesRawPrivateMemory": false,
+    "storesCredentialValues": false,
+    "recordRule": "Append-only events plus validated snapshots; app-owned source records remain with their owning node."
+  }
+}

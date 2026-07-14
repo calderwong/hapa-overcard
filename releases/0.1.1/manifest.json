@@ -1,0 +1,16 @@
+{
+  "schema": "hapa.overcard-release.v1",
+  "package": "@hapa/overcard",
+  "version": "0.1.1",
+  "status": "promoted",
+  "artifact": "hapa-overcard-0.1.1.tgz",
+  "bytes": 602598,
+  "sha256": "bc28eb070043f096d1b1f1af722cbf13cc751a2584a88b8af86046b29f8755cb",
+  "integrity": "sha256-vCjrBwBD8JbRsfGvciy/E8x1GiWEqIuK+GBGsp+HVcs=",
+  "createdAt": "2026-07-12T04:12:40.491Z",
+  "sourceRoot": "hapa-overcard",
+  "canaryReport": "canary-report.json",
+  "releaseGatesReport": "release-gates-report.json",
+  "performanceReport": "performance-report.json",
+  "decidedAt": "2026-07-12T04:12:54.201Z"
+}

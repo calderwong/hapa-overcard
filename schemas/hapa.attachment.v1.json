@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hapa.local/hapa.attachment.v1.json",
+  "title": "hapa.attachment.v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "hapa.attachment.v1",
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entity": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "hapa.entity-ref.v2",
+          "type": "string"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entityType": {
+          "enum": [
+            "card",
+            "avatar",
+            "deck",
+            "set",
+            "process",
+            "node",
+            "live-source",
+            "formation",
+            "scene",
+            "song",
+            "task",
+            "tool",
+            "media",
+            "workspace"
+          ]
+        },
+        "entityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "unavailable",
+            "degraded",
+            "unknown"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capabilityIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "resolver": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "api",
+                "ipc",
+                "p2p",
+                "local"
+              ]
+            },
+            "uri": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "uri"
+          ],
+          "additionalProperties": true
+        },
+        "presentation": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subtitle": {
+              "type": "string"
+            },
+            "thumbnail": {
+              "type": "string"
+            },
+            "accent": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "schema",
+        "sourceSystem",
+        "entityType",
+        "entityId",
+        "availability"
+      ],
+      "additionalProperties": true
+    },
+    "rendererId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hostId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "processId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "socketId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "hostId"
+      ],
+      "additionalProperties": true
+    },
+    "mode": {
+      "enum": [
+        "view-context",
+        "process-context",
+        "responsibility"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "staged",
+        "active",
+        "paused",
+        "degraded",
+        "conflict",
+        "revoked",
+        "expired",
+        "removed"
+      ]
+    },
+    "placementId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bindingId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "createdBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updatedAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time"
+        },
+        "sourceRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "actor",
+        "createdAt"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "entity",
+    "host",
+    "mode",
+    "status",
+    "revision",
+    "createdAt",
+    "createdBy",
+    "updatedAt",
+    "provenance"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hapa.local/hapa.overcard-node-adapter.v1.json",
+  "title": "hapa.overcard-node-adapter.v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "hapa.overcard-node-adapter.v1",
+      "type": "string"
+    },
+    "nodeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packageVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocolVersions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "schemaVersions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "hostMode": {
+      "enum": [
+        "embedded",
+        "loopback-client",
+        "loopback-host"
+      ]
+    },
+    "requiredNodes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "optionalNodes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "entityResolvers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceSystem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entityTypes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "card",
+                "avatar",
+                "deck",
+                "set",
+                "process",
+                "node",
+                "live-source",
+                "formation",
+                "scene",
+                "song",
+                "task",
+                "tool",
+                "media",
+                "workspace"
+              ]
+            },
+            "minItems": 1
+          },
+          "transport": {
+            "enum": [
+              "http",
+              "electron",
+              "p2p",
+              "local"
+            ]
+          },
+          "uri": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "sourceSystem",
+          "entityTypes",
+          "transport",
+          "uri"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "renderers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entityTypes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "card",
+                "avatar",
+                "deck",
+                "set",
+                "process",
+                "node",
+                "live-source",
+                "formation",
+                "scene",
+                "song",
+                "task",
+                "tool",
+                "media",
+                "workspace"
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "entityTypes"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "hostTargets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hostId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "processId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "socketId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "nodeId",
+          "hostId"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "processAdapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "processId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "adapterId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uri": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "processId",
+          "adapterId",
+          "uri"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "conformanceCommands": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "discovery": {
+      "type": "object",
+      "properties": {
+        "http": {
+          "type": "object",
+          "properties": {
+            "capabilitiesUri": {
+              "type": "string",
+              "minLength": 1
+            },
+            "healthUri": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "capabilitiesUri",
+            "healthUri"
+          ],
+          "additionalProperties": true
+        },
+        "electron": {
+          "type": "object",
+          "properties": {
+            "capabilitiesChannel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "healthChannel": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "capabilitiesChannel",
+            "healthChannel"
+          ],
+          "additionalProperties": true
+        },
+        "p2p": {
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string",
+              "minLength": 1
+            },
+            "envelopeKey": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "topic",
+            "envelopeKey"
+          ],
+          "additionalProperties": true
+        },
+        "ui": {
+          "type": "object",
+          "properties": {
+            "readinessId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "readinessId"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "hapa.overcard-capabilities.v1",
+          "type": "string"
+        },
+        "protocol": {
+          "const": "hapa.overcard.v1",
+          "type": "string"
+        },
+        "packageVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "installed": {
+          "type": "boolean"
+        },
+        "running": {
+          "type": "boolean"
+        },
+        "trusted": {
+          "type": "boolean"
+        },
+        "compatible": {
+          "type": "boolean"
+        },
+        "authorized": {
+          "type": "boolean"
+        },
+        "schemas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "renderers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "hostTargets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "hostId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "processId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "socketId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "nodeId",
+              "hostId"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "protocol",
+        "packageVersion",
+        "nodeId",
+        "installed",
+        "running",
+        "trusted",
+        "compatible",
+        "authorized",
+        "schemas",
+        "renderers",
+        "hostTargets",
+        "processes",
+        "reasons"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema",
+    "nodeId",
+    "packageVersion",
+    "protocolVersions",
+    "schemaVersions",
+    "hostMode",
+    "requiredNodes",
+    "optionalNodes",
+    "entityResolvers",
+    "renderers",
+    "hostTargets",
+    "processAdapters",
+    "conformanceCommands",
+    "discovery",
+    "capabilities"
+  ],
+  "additionalProperties": true
+}

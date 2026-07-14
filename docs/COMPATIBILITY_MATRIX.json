@@ -1,0 +1,15 @@
+{
+  "schema": "hapa.overcard-compatibility-matrix.v1",
+  "package": "@hapa/overcard",
+  "packageVersion": "0.1.1",
+  "protocol": "hapa.overcard.host.v1",
+  "schemaMajors": { "entityRef": 2, "formation": 1, "event": 1, "hostSnapshot": 1 },
+  "runtime": { "node": ">=20", "react": ">=18 <20", "electron": ">=28" },
+  "consumers": [
+    { "id": "hapa-avatar-builder", "requiredNode": "hapa-avatar-builder", "packageVersion": "0.1.1", "canary": "avatar-builder-overcard" },
+    { "id": "hapa-dev-proto", "requiredNode": "hapa-dev-proto", "packageVersion": "0.1.1", "canary": "dev-proto-overcard" }
+  ],
+  "migrations": ["hapa.overcard.migration.hapa-dev-proto-overcard.v1", "hapa.tarot-draw.scene-snapshot.v1"],
+  "compatibilityShims": ["@hapa/placement-sdk"],
+  "requiredReleaseEvidence": ["performance-report.json", "release-gates-report.json", "canary-report.json", "manifest.json"]
+}

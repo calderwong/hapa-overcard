@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hapa.local/hapa.execution-event.v1.json",
+  "title": "hapa.execution-event.v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "hapa.execution-event.v1",
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bindingId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contextSnapshotId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "started",
+        "input",
+        "model",
+        "tool",
+        "memory",
+        "output",
+        "fallback",
+        "paused",
+        "failed",
+        "completed"
+      ]
+    },
+    "at": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "stage": {
+      "enum": [
+        "leo",
+        "thor",
+        "media",
+        "conviction"
+      ]
+    },
+    "latencyMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "costUsd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceRevisions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "inputRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "outputRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "error": {
+      "type": "string",
+      "minLength": 1
+    },
+    "traceId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "runId",
+    "bindingId",
+    "contextSnapshotId",
+    "kind",
+    "at",
+    "traceId"
+  ],
+  "additionalProperties": false
+}

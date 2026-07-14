@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hapa.local/hapa.overcard-event.v1.json",
+  "title": "hapa.overcard-event.v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "hapa.overcard-event.v1",
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "state.upserted",
+        "state.deleted",
+        "snapshot.compacted",
+        "collection.upserted",
+        "collection.reordered",
+        "placement.committed",
+        "placement.returned",
+        "attachment.staged",
+        "attachment.activated",
+        "attachment.detached",
+        "formation.saved",
+        "binding.staged",
+        "binding.activated",
+        "binding.paused",
+        "binding.revoked"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "at": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "payload": {},
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time"
+        },
+        "sourceRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "actor",
+        "createdAt"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "type",
+    "revision",
+    "actor",
+    "at",
+    "idempotencyKey",
+    "payload",
+    "provenance"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hapa.local/hapa.overcard-capabilities.v1.json",
+  "title": "hapa.overcard-capabilities.v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "hapa.overcard-capabilities.v1",
+      "type": "string"
+    },
+    "protocol": {
+      "const": "hapa.overcard.v1",
+      "type": "string"
+    },
+    "packageVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "installed": {
+      "type": "boolean"
+    },
+    "running": {
+      "type": "boolean"
+    },
+    "trusted": {
+      "type": "boolean"
+    },
+    "compatible": {
+      "type": "boolean"
+    },
+    "authorized": {
+      "type": "boolean"
+    },
+    "schemas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "renderers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "hostTargets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hostId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "processId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "socketId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "nodeId",
+          "hostId"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "processes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "protocol",
+    "packageVersion",
+    "nodeId",
+    "installed",
+    "running",
+    "trusted",
+    "compatible",
+    "authorized",
+    "schemas",
+    "renderers",
+    "hostTargets",
+    "processes",
+    "reasons"
+  ],
+  "additionalProperties": true
+}
