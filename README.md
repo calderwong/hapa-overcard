@@ -10,6 +10,26 @@ Use Hapa as an artist kit. Apps and nodes are work surfaces or specialized paint
 Calder welcomes **for-profit and nonprofit teams and organizations** to suggest a clearly attributed ecosystem presence, service integration, public-interest pilot, connector, Card/Deck, agent route, or future decentralized-commerce experiment. This is an open invitation to explore, not a promise of partnership, acceptance, compatibility, decentralization, funding, commerce capability, or commercial outcome. Canonical guidance: `$HAPA_FRONT_DOOR_ROOT/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md` ([public copy](https://github.com/calderwong/hapa/blob/main/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md)).
 <!-- HAPA_ECOSYSTEM_CONTEXT_END -->
 
+## Place in the Hapa artist kit
+
+Overcard is reusable studio technique rather than a finished painting. It gives
+Hapa apps one common way to carry a Hand, assemble Decks, place entities,
+describe Formations, attach context to typed hosts, and bind bounded process
+responsibility without turning visual layout into authority.
+
+| Question | Truthful answer |
+| --- | --- |
+| Best jump-off point for | Any Hapa app that needs portable Hand/Deck state, spatial arrangement, typed attachments, or explicit responsibility bindings. |
+| Inputs it accepts | Consumer-owned entity references, privacy-safe summaries, host declarations, expected revisions, and explicit commands. |
+| Records it owns | Shared schemas, reducers, migrations, host/event contracts, conformance fixtures, and package implementations. |
+| What consumers still own | Native records, rendering/resolution adapters, authentication, process lifecycle, permissions, and any domain-specific source truth. |
+| Current consumers | Hapa Dev Proto is the reference consumer; Avatar Builder is the first independent consumer. |
+
+**Current state:** package version `0.1.1` is a private pre-release and the node
+manifest says `implementation-in-progress`. Implemented and passing package/host
+surfaces are usable jump-off points, but npm publication, broad consumer
+migration, compatibility, and stable public API are not guaranteed.
+
 Canonical Hapa capability for picking up cards and avatars, carrying a shared Hand across applications, arranging spatial Formations, attaching context to typed application hosts, and explicitly assigning bounded responsibility to processes.
 
 Status: `0.1.1` private pre-release; canonical core, host, React integration, Hand, pickup, spatial overlay, HostTarget slots, migration, sync, policy, and packed conformance are implemented and verified. Consumer migration and release gates remain tracked on the board.
@@ -61,3 +81,10 @@ Implementation truth lives in this repo and the owning consumer repos. Coordinat
 <http://127.0.0.1:5181/?project=hapa-app-hapa-avatar-builder>
 
 Start with [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/ADOPTION_DEPLOYMENT_VERSIONING.md`](docs/ADOPTION_DEPLOYMENT_VERSIONING.md), [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md), [`docs/COMPATIBILITY_MATRIX.md`](docs/COMPATIBILITY_MATRIX.md), [`docs/MIGRATION_RECOVERY_RELEASE_RUNBOOK.md`](docs/MIGRATION_RECOVERY_RELEASE_RUNBOOK.md), [`docs/RELEASE_PIPELINE.md`](docs/RELEASE_PIPELINE.md), and [`docs/PROTOCOL_REFERENCE.md`](docs/PROTOCOL_REFERENCE.md). Ownership decisions are in [`ADR-0001`](docs/decisions/ADR-0001-CANONICAL-OVERCARD-OWNERSHIP.md) and [`ADR-0002`](docs/decisions/ADR-0002-VISUAL-PROXIMITY-IS-NOT-AUTHORITY.md).
+
+## Publication and license boundary
+
+The Overcard implementation is Hapa-authored; consumer records and third-party
+dependencies retain their own ownership and licenses. No repository-wide
+license grant is currently declared. Public visibility is not npm publication
+and does not by itself grant reuse rights or promise support.

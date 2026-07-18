@@ -11,6 +11,22 @@
 - Canonical guidance: `$HAPA_FRONT_DOOR_ROOT/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md` ([public copy](https://github.com/calderwong/hapa/blob/main/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md)).
 <!-- HAPA_ECOSYSTEM_AGENT_CONTEXT_END -->
 
+## Capability orientation for agents
+
+- **Paint/shared technique:** portable Hand/Deck state, Placement, Formation,
+  typed attachments, and bounded ResponsibilityBinding across Hapa apps.
+- **Jump-off rule:** adopt the package through a thin consumer adapter and run
+  conformance; do not copy shared source into the consumer.
+- **Current claim:** `0.1.1` is a private pre-release and the manifest remains
+  `implementation-in-progress`. Passing package and host tests do not imply
+  npm publication, stable public API, or universal consumer compatibility.
+- **Authority rule:** cards carry context and constraints, not permissions.
+  Visual proximity, placement, attachment, or a responsibility label cannot
+  override the host app's authentication and authorization.
+- **Ownership:** this repo owns shared contracts and implementations. Each
+  consumer retains native data, domain decisions, permissions, rendering,
+  process lifecycle, and provenance.
+
 ## Node role
 
 `hapa-overcard` is the canonical codebase for the Hapa Overcard capability: shared Hands and Decks, reversible Placement, semantic Formation, typed host attachments, ResponsibilityBinding, immutable runtime context, live cross-app state, and their reusable interaction/test infrastructure.
