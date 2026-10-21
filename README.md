@@ -64,6 +64,32 @@ One umbrella package exposes generated ESM, CommonJS, and declaration artifacts:
 
 The legacy `@hapa/placement-sdk` will temporarily re-export compatible symbols and receive no new behavior. Run `npm run check` to build, type-check, exercise the packed-package imports, and run the contract/host tests.
 
+## Operating example
+
+From this repository root with Node 20 or newer, inspect the CLI without
+starting a host or changing a consumer:
+
+```bash
+node bin/hapa-overcard.mjs help
+```
+
+The help lists `verify-release` and `scaffold`. `verify-release` reads a release
+manifest and artifact to compare the SHA-256; checksum agreement alone does not
+approve deployment or prove consumer behavior. `scaffold` requires a promoted
+manifest and writes the named consumer's package, adapter and release-lock files.
+Choose that consumer and release deliberately; help is not an install command.
+
+For interaction, follow the [operator guide](docs/OPERATOR_GUIDE.md): choose an
+active Hand, pick up a card, stage it in a compatible HostTarget, then inspect
+its context and provenance. Staging, placement and Formation membership do not
+activate authority. Use Escape to cancel transient pickup, Recover all for
+offscreen placements, and Detach + return to remove attached context. Consumer
+authentication and explicit authority gates still govern activation.
+
+For package development with dependencies already prepared, `npm run check` is
+the documented build/type/test/pack gate. It rebuilds local `dist` and exercises
+package fixtures; it is not a live-host startup or npm publication command.
+
 ## Local state host
 
 `@hapa/overcard/host` supplies the loopback HTTP host, file repository, and client. The host is the only shared-state writer; applications submit idempotent commands with an expected revision and subscribe to server-sent events. See [`docs/HOST.md`](docs/HOST.md).
