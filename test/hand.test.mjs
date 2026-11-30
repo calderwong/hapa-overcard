@@ -113,6 +113,32 @@ test('Hand keyboard navigation, compact/docked state, and empty bootstrap stay a
   await act(async () => renderer.unmount());
 });
 
+test('another operator Hand does not hide personal creation or change its surface scope', async () => {
+  const old = initialLedger().collections['operator:calder:personal-hand'];
+  old.id = 'operator:local-operator:personal-hand';
+  old.owner = { kind: 'operator', id: 'local-operator' };
+  old.activeForSurfaces = ['other-surface'];
+  const before = structuredClone(old);
+  const adapter = new LedgerAdapter(createCollectionLedger([old]));
+  let renderer;
+  await act(async () => {
+    renderer = TestRenderer.create(createElement(OvercardProvider, { adapter, initialSnapshot: adapter.snapshot },
+      createElement(OvercardHand, { surfaceId: 'test-surface', operatorId: 'calder', defaultPresentationMode: 'docked-manager-open' })));
+    await Promise.resolve();
+  });
+  const create = renderer.root.findByProps({ children: 'Create Personal Hand' });
+  assert.equal(create.props.disabled, false);
+  await act(async () => { create.props.onClick(); await new Promise(resolve => setTimeout(resolve, 0)); });
+  const ledger = adapter.snapshot.collections;
+  assert.deepEqual(ledger.collections[old.id], before);
+  assert.equal(ledger.collections['operator:calder:personal-hand'].members.length, 0);
+  assert.deepEqual(ledger.collections['operator:calder:personal-hand'].activeForSurfaces, ['test-surface']);
+  assert.equal(ledger.activeHands['test-surface'].collectionId, 'operator:calder:personal-hand');
+  assert.equal(adapter.commands.length, 1);
+  assert.equal(renderer.root.findAllByProps({ children: 'Create Personal Hand' }).length, 0);
+  await act(async () => renderer.unmount());
+});
+
 test('Hand exposes roving keyboard focus, Escape cancel, and Delete recovery without pointer precision', async () => {
   const adapter = new LedgerAdapter(initialLedger());
   let renderer;
