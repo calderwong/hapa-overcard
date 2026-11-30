@@ -1,4 +1,4 @@
-{
+{"intention":"Canonical local-first capability for shared Hands, Decks, Placements, Formations, typed host attachments, responsibility bindings, and runtime-context provenance across Hapa nodes.",
   "schemaVersion": "hapa.node.v1",
   "id": "hapa-overcard",
   "name": "Hapa Overcard",
