@@ -64,6 +64,47 @@ One umbrella package exposes generated ESM, CommonJS, and declaration artifacts:
 
 The legacy `@hapa/placement-sdk` will temporarily re-export compatible symbols and receive no new behavior. Run `npm run check` to build, type-check, exercise the packed-package imports, and run the contract/host tests.
 
+## Where to start
+
+- Use the [agent guide](AGENTS.md) and [Hapa front door](https://github.com/calderwong/hapa) for ownership and integration boundaries.
+- See [personal Hand creation](docs/PERSONAL_HAND_BOOTSTRAP.md) when another operator already has a collection.
+- A consumer owns the loopback host. Inspect `GET /health` and `GET /capabilities` on that host as described in the [API guide](docs/API.md). Use the [CLI](docs/CLI.md) for package adoption. The [parity matrix](docs/FEATURE_PARITY.md) shows which operations belong to each surface.
+
+## Operating example
+
+From this repository root with Node 20 or newer, inspect the CLI without
+starting a host or changing a consumer:
+
+```bash
+node bin/hapa-overcard.mjs help
+```
+
+The help lists `verify-release` and `scaffold`. `verify-release` reads a release
+manifest and artifact to compare the SHA-256; checksum agreement alone does not
+approve deployment or prove consumer behavior. `scaffold` requires a promoted
+manifest and writes the named consumer's package, adapter and release-lock files.
+Choose that consumer and release deliberately; help is not an install command.
+
+For interaction, follow the [operator guide](docs/OPERATOR_GUIDE.md): choose an
+active Hand, pick up a card, stage it in a compatible HostTarget, then inspect
+its context and provenance. Staging, placement and Formation membership do not
+activate authority. Use Escape to cancel transient pickup, Recover all for
+offscreen placements, and Detach + return to remove attached context. Consumer
+authentication and explicit authority gates still govern activation.
+
+## Verify the package
+
+Use Node 22.18 or newer for native TypeScript imports in the cross-app checks.
+Run `npm ci`, then `npm run build`, `npm run typecheck` and
+`node --test test/hand.test.mjs` to check the Hand in isolation.
+
+The complete `npm run check` also reads the sibling `../hapa-avatar-builder`
+and `../hapa-dev-proto` manifests and imports their Overcard adapters.
+Use compatible checkouts with `@hapa/overcard/react` resolvable from each
+consumer. Host tests need local loopback sockets. A packing test installs a
+temporary bundle with lifecycle scripts disabled and needs its dependencies
+cached or available from npm. No package is published by these checks.
+
 ## Local state host
 
 `@hapa/overcard/host` supplies the loopback HTTP host, file repository, and client. The host is the only shared-state writer; applications submit idempotent commands with an expected revision and subscribe to server-sent events. See [`docs/HOST.md`](docs/HOST.md).

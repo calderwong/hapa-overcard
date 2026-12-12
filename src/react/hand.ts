@@ -410,6 +410,9 @@ export function OvercardHand(props: OvercardHandProps) {
             createElement('option', { key: collection.id, value: collection.id }, `${collection.owner.kind === 'operator' ? 'Personal' : 'Avatar'} · ${collection.name}`))),
         ])
       : createElement('button', { key: 'create', type: 'button', onClick: () => void createPersonalHand(), disabled: busy || kind !== 'hand' || !sharedWritable, title: sharedWritable ? undefined : 'Reconnect before creating a shared Hand.' }, kind === 'hand' ? 'Create Personal Hand' : `No ${kind}s available`),
+    kind === 'hand' && visible.length > 0 && !collections.collections[`operator:${props.operatorId}:personal-hand`]
+      ? createElement('button', { key: 'create-personal', type: 'button', onClick: () => void createPersonalHand(), disabled: busy || !sharedWritable, title: sharedWritable ? undefined : 'Reconnect before creating a shared Hand.' }, 'Create Personal Hand')
+      : null,
     !sharedWritable ? createElement('p', { key: 'offline-policy', className: 'hapa-overcard-hand__offline-policy' }, 'Shared changes are disabled while offline. Reconnect to Create, Put, Eject, switch active Hand, or Undo; nothing is silently queued.') : null,
     held ? createElement('div', { key: 'held', className: 'hapa-overcard-hand__held', role: 'status' }, [
       createElement('span', { key: 'origin' }, `Holding ${held.entity.label || held.entity.entityId} · from ${held.originCollectionId || 'catalog'}`),
