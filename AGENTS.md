@@ -87,7 +87,7 @@ As package, host, and consumer surfaces land, add their narrow checks here and k
 - Inspect `git status` and the staged diff; stage only files that belong to the task.
 - Never commit credentials, tokens, runtime databases, logs, generated media, build output, private payloads, or workstation-specific absolute paths.
 - Use a focused commit message and preserve the repository's configured identity; never rewrite global Git identity.
-- A commit does not authorize a push, merge, release, or deployment beyond the authority explicitly granted for the task.
+- Push what you commit, at once. Code and documentation always sync to this repository's home on GitHub, public or private, and nobody asks Calder about it. Data that a running copy made follows `.hapa/sync.json`; without a rule it stays. Keys never go. Never force. The rule: [Code, documentation and data](https://github.com/calderwong/hapa/blob/main/docs/CODE_DOCS_AND_DATA.md).
 - If a required verification fails, do not call the work complete; record the exact blocker and leave the repository in a reviewable state.
 
 
