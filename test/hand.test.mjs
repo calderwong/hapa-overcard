@@ -114,7 +114,7 @@ test('Hand keyboard navigation, compact/docked state, and empty bootstrap stay a
 });
 
 test('another operator Hand does not hide personal creation or change its surface scope', async () => {
-  const old = initialLedger().collections['operator:calder:personal-hand'];
+  const old = Object.values(initialLedger().collections).find(collection => collection.owner.kind === 'operator');
   old.id = 'operator:local-operator:personal-hand';
   old.owner = { kind: 'operator', id: 'local-operator' };
   old.activeForSurfaces = ['other-surface'];
@@ -123,7 +123,7 @@ test('another operator Hand does not hide personal creation or change its surfac
   let renderer;
   await act(async () => {
     renderer = TestRenderer.create(createElement(OvercardProvider, { adapter, initialSnapshot: adapter.snapshot },
-      createElement(OvercardHand, { surfaceId: 'test-surface', operatorId: 'calder', defaultPresentationMode: 'docked-manager-open' })));
+      createElement(OvercardHand, { surfaceId: 'test-surface', operatorId: 'current-operator', defaultPresentationMode: 'docked-manager-open' })));
     await Promise.resolve();
   });
   const create = renderer.root.findByProps({ children: 'Create Personal Hand' });
@@ -131,9 +131,9 @@ test('another operator Hand does not hide personal creation or change its surfac
   await act(async () => { create.props.onClick(); await new Promise(resolve => setTimeout(resolve, 0)); });
   const ledger = adapter.snapshot.collections;
   assert.deepEqual(ledger.collections[old.id], before);
-  assert.equal(ledger.collections['operator:calder:personal-hand'].members.length, 0);
-  assert.deepEqual(ledger.collections['operator:calder:personal-hand'].activeForSurfaces, ['test-surface']);
-  assert.equal(ledger.activeHands['test-surface'].collectionId, 'operator:calder:personal-hand');
+  assert.equal(ledger.collections['operator:current-operator:personal-hand'].members.length, 0);
+  assert.deepEqual(ledger.collections['operator:current-operator:personal-hand'].activeForSurfaces, ['test-surface']);
+  assert.equal(ledger.activeHands['test-surface'].collectionId, 'operator:current-operator:personal-hand');
   assert.equal(adapter.commands.length, 1);
   assert.equal(renderer.root.findAllByProps({ children: 'Create Personal Hand' }).length, 0);
   await act(async () => renderer.unmount());
